@@ -1,14 +1,15 @@
 ```ts
+import type { ComponentInternalInstance, DefineComponent, Slot } from 'vue'
+import { defineComponent, getCurrentInstance, renderSlot } from 'vue'
 
 export type DefineTemplateComponent<
-
  Bindings extends object,
  Slots extends Record<string, Slot | undefined>,
  Props = {},
 > = DefineComponent<Props> & {
   new(): { $slots: { default(_: Bindings & { $slots: Slots }): any } }
 }
-// 注释
+
 export type ReuseTemplateComponent<
   Bindings extends object,
   Slots extends Record<string, Slot | undefined>,
